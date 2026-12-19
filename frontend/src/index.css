@@ -131,8 +131,14 @@ body {
   body { background: #fff !important; }
   .report-card { break-inside: avoid; }
   .report article > * { box-shadow: none !important; }
+  .report article > *, .report-card { --tw-ring-color: #e2e8f0; }
   @page { margin: 12mm; }
 }
+
+/* Laporan: garis memuat tipis (data lama tetap tampil, tanpa kedip) */
+@keyframes report-progress { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.report-progress { animation: report-progress 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .report-progress { animation: none; width: 100%; opacity: 0.6; } }
 
 /* Peta Serangan: garis serangan mengalir & riak di titik asal */
 .threat-arc { stroke-dasharray: 5 9; animation: threat-flow 1.8s linear infinite; }
